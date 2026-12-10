@@ -1041,6 +1041,7 @@ section{ padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
   .reel{ width: min(44vw, 220px); }
   .reel:nth-child(2){ margin-top: 1.5rem; }
 }
+section[id]{ scroll-margin-top: 70px; }
 </style>
 <link rel="stylesheet" href="order.css">
 </head>
@@ -1058,6 +1059,7 @@ section{ padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
       <a href="#menu" data-nav="menu">Menu</a>
       <a href="#momen" data-nav="momen">Momen</a>
       <a href="#kontak" data-nav="kontak">Kunjungi Kami</a>
+      <a href="mapping.html">Mapping</a>
     </nav>
   </div>
 </header>
@@ -1067,7 +1069,7 @@ section{ padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
 <!-- ============ BERANDA ============ -->
 <section class="page-section active" id="beranda">
 
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-media" aria-hidden="true">
       <div class="hero-slide is-active"><img src="assets/1.jpeg" alt=""></div>
       <div class="hero-slide"><img src="assets/2.jpeg" alt=""></div>
@@ -1085,7 +1087,7 @@ section{ padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
     </div>
   </section>
 
-  <section class="philosophy">
+  <section class="philosophy" id="filosofi">
     <div class="wrap">
       <blockquote>&ldquo;No coffee, <span>no worry.</span> Keep on growing — satu cangkir, satu lagu, satu waktu.&rdquo;</blockquote>
       <figure>
@@ -1381,6 +1383,7 @@ section{ padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
           <li><a href="#menu" data-nav="menu">Menu</a></li>
           <li><a href="#momen" data-nav="momen">Momen</a></li>
           <li><a href="#kontak" data-nav="kontak">Kunjungi Kami</a></li>
+          <li><a href="mapping.html">Mapping</a></li>
         </ul>
       </div>
       <div>
@@ -1499,9 +1502,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 5000);
   }
 
-  var initial = (window.location.hash || '#beranda').replace('#','');
-  if (!document.getElementById(initial)) initial = 'beranda';
-  goTo(initial);
+  var hashId = (window.location.hash || '#beranda').replace('#','');
+  var hashEl = document.getElementById(hashId);
+  var isPage = hashEl && hashEl.classList.contains('page-section');
+  goTo(isPage ? hashId : 'beranda');
+  if (hashEl && !isPage) setTimeout(function () { hashEl.scrollIntoView(); }, 60);
 });
 
 /* ---- Sinematik: putar saat terlihat, jeda saat keluar layar ---- */
