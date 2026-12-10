@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janma Coffee Project — Kopi, Musik, dan Kumpul di Pamulang</title>
+<style>
+/* ============================================
+   Janma Coffee Project — Design Tokens
+   Palette pulled from the actual logo + venue:
+   concrete grey walls, warm wood counter, navy
+   leaves, gold "J" swash.
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root{
+  --ink: #221d19;
+  --paper: #f3efe6;
+  --concrete: #b6b2a9;
+  --concrete-dark: #423f3a;
+  --navy: #1b4e88;
+  --navy-dark: #123a68;
+  --gold: #efa135;
+  --gold-dark: #d38a24;
+  --wood: #7c5a37;
+  --wood-light: #a9825a;
+  --line: rgba(122, 116, 112, 0.14);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{ max-width: 100%; display: block; }
+
+a{ color: inherit; text-decoration: none; }
+
+.wrap{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+h1, h2, h3, h4{
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0;
+  color: var(--ink);
+}
+
+p{ margin: 0 0 1em; max-width: 62ch; }
+
+:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Header / Nav ---------- */
+
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243,239,230,0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+}
+
+.brand img{
+  height: 34px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.brand .tag{
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  color: var(--wood);
+  display: block;
+  letter-spacing: 0.06em;
+  margin-top: -2px;
+  font-weight: 600;
+}
+
+.brand-text{ display:flex; flex-direction:column; line-height: 1; }
+
+.main-nav{
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.1rem);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.main-nav a{
+  position: relative;
+  padding: 0.2rem 0;
+  color: var(--ink);
+}
+
+.main-nav a::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after{
+  transform: scaleX(1);
+}
+
+.nav-toggle{
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+@media (max-width: 720px){
+  .main-nav{
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: var(--paper);
+    flex-direction: column;
+    padding: 1rem var(--gutter) 1.4rem;
+    border-bottom: 1px solid var(--line);
+    display: none;
+    gap: 1rem;
+  }
+  .main-nav.open{ display: flex; }
+  .nav-toggle{ display: inline-block; }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary{
+  background: var(--navy);
+  color: var(--paper);
+}
+.btn-primary:hover{ background: var(--navy-dark); }
+
+.btn-ghost{
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-ghost:hover{ background: var(--ink); color: var(--paper); }
+
+.btn-gold{
+  background: var(--gold);
+  color: #2b1c04;
+}
+.btn-gold:hover{ background: var(--gold-dark); }
+
+/* ---------- Hero ---------- */
+
+.hero{
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: flex-end;
+  color: #f3efe6;
+  overflow: hidden;
+}
+
+.hero-media{
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+
+.hero-slide{
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  will-change: opacity;
+  overflow: hidden;
+}
+.hero-slide.is-active{ opacity: 1; z-index: 1; }
+
+/* Ken Burns: each slide starts slightly zoomed (so panning never reveals an
+   edge) then glides sideways while zooming further in while it's active —
+   odd slides drift left, even slides drift right. */
+.hero-slide img{
+  width: 112%; height: 112%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 30%;
+  transform: scale(1) translate3d(0,0,0);
+  transition: transform 9s cubic-bezier(0.16, 0.52, 0.3, 1);
+  will-change: transform;
+}
+.hero-slide:nth-child(odd) img{ transform: scale(1) translate3d(-2%, 0, 0); }
+.hero-slide:nth-child(even) img{ transform: scale(1) translate3d(2%, 0, 0); }
+.hero-slide:nth-child(odd).is-active img{ transform: scale(1.14) translate3d(2%, -1%, 0); }
+.hero-slide:nth-child(even).is-active img{ transform: scale(1.14) translate3d(-2%, -1%, 0); }
+
+@media (prefers-reduced-motion: reduce){
+  .hero-slide img{ transition: none !important; transform: scale(1.02) !important; }
+}
+
+.hero-media::after{
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(20,17,14,0.15) 0%, rgba(20,17,14,0.55) 62%, rgba(20,17,14,0.86) 100%);
+  z-index: 2;
+}
+
+.hero-content{
+  position: relative;
+  z-index: 2;
+  padding: 3.5rem 0 3.2rem;
+}
+
+.hero-eyebrow{
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+.hero h1{
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  max-width: 14ch;
+  color: #fbf7ee;
+}
+
+.hero-sub{
+  max-width: 46ch;
+  font-size: 1.08rem;
+  color: #e7e1d4;
+  margin-top: 1.1rem;
+}
+
+.hero-actions{
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+
+/* ---------- Sections ---------- */
+
+section{ padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+
+.section-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2.6rem;
+  flex-wrap: wrap;
+}
+
+.section-head h2{
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+}
+
+.section-head .lede{
+  max-width: 40ch;
+  color: #4a4239;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.kicker{
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--wood);
+  font-size: 1.05rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* Intro / philosophy */
+
+.philosophy{
+  background: var(--concrete);
+  color: #1b1815;
+}
+
+.philosophy .wrap{
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.philosophy blockquote{
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.philosophy blockquote span{ color: var(--navy); }
+
+.philosophy figure{ margin: 0; }
+.philosophy figcaption{
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  color: #3a3630;
+}
+
+@media (max-width: 820px){
+  .philosophy .wrap{ grid-template-columns: 1fr; }
+}
+
+/* Highlight trio */
+
+.highlights{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.highlight{
+  background: var(--paper);
+  padding: 2.2rem 1.8rem;
+}
+
+.highlight .mark{
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--navy);
+  color: var(--paper);
+  margin-bottom: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.highlight h3{ font-size: 1.2rem; margin-bottom: 0.5rem; }
+.highlight p{ font-size: 0.94rem; color: #4a4239; margin: 0; }
+
+@media (max-width: 780px){
+  .highlights{ grid-template-columns: 1fr; }
+}
+
+/* Story split */
+
+.story{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.story-media{
+  position: relative;
+}
+
+.story-media img{
+  border-radius: 4px;
+}
+
+.story-media .tag-chip{
+  position: absolute;
+  bottom: -1.1rem; left: -1.1rem;
+  background: var(--gold);
+  color: #2b1c04;
+  padding: 0.9rem 1.2rem;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  max-width: 220px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+
+.story h2{ font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 1rem; }
+
+@media (max-width: 820px){
+  .story{ grid-template-columns: 1fr; }
+  .story-media{ margin-bottom: 1.4rem; }
+}
+
+/* CTA strip */
+
+.cta-strip{
+  background: var(--navy);
+  color: var(--paper);
+}
+.cta-strip .wrap{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.cta-strip h2{ color: var(--paper); font-size: clamp(1.6rem, 3vw, 2.2rem); max-width: 20ch; }
+.cta-strip .actions{ display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+/* ---------- Menu boards ---------- */
+
+.board{
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+
+.board-dark{
+  background: var(--concrete-dark);
+  color: var(--paper);
+}
+
+.board-light{
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.board-head{
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.board-head h2{
+  font-size: clamp(2rem, 4.4vw, 3rem);
+}
+
+.board-head p{
+  margin: 0.6rem auto 0;
+  text-align: center;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.menu-columns{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem 3.5rem;
+}
+
+@media (max-width: 780px){
+  .menu-columns{ grid-template-columns: 1fr; }
+}
+
+.menu-group h3{
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.92;
+}
+
+.menu-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.board-dark .menu-item{ border-bottom: 1px dashed rgba(243,239,230,0.18); }
+
+.menu-item:last-child{ border-bottom: none; }
+
+.menu-item-name{ font-weight: 700; font-size: 1rem; }
+.menu-item-desc{
+  display: block;
+  font-weight: 400;
+  font-size: 0.86rem;
+  opacity: 0.72;
+  margin-top: 0.15rem;
+}
+
+.menu-item-price{
+  font-family: var(--font-display);
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 1.02rem;
+}
+
+.menu-item-price .split{
+  display: flex;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.mystery{
+  margin-top: 2.5rem;
+  text-align: center;
+  padding: 1.8rem;
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+}
+
+.mystery strong{ font-family: var(--font-display); font-size: 1.2rem; color: var(--gold); display:block; margin-bottom: 0.3rem; }
+
+/* ---------- Moments gallery ---------- */
+
+.gallery{
+  columns: 3 260px;
+  column-gap: 1.1rem;
+}
+
+.gallery figure{
+  break-inside: avoid;
+  margin: 0 0 1.1rem;
+  background: var(--concrete-dark);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gallery img{ width: 100%; height: auto; }
+
+.gallery figcaption{
+  padding: 0.7rem 0.9rem 0.9rem;
+  font-size: 0.83rem;
+  color: var(--paper);
+}
+
+.gallery figcaption .cap-title{
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 0.15rem;
+}
+
+/* ---------- Contact / Kunjungi page ---------- */
+
+.contact-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 860px){
+  .contact-grid{ grid-template-columns: 1fr; }
+}
+
+.info-card{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 1.4rem;
+}
+
+.info-card h3{
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  color: var(--navy);
+}
+
+.info-card p{ margin: 0; color: #4a4239; }
+
+.info-card a.link-accent{
+  color: var(--wood);
+  font-weight: 700;
+}
+
+.map-wrap{
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  min-height: 340px;
+}
+
+.map-wrap iframe{
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+  display: block;
+}
+
+.hours-list{
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.hours-list li{
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.94rem;
+}
+.hours-list li:last-child{ border-bottom: none; }
+
+/* ---------- Footer ---------- */
+
+.site-footer{
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3.2rem 0 2rem;
+}
+
+.footer-grid{
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2.4rem;
+  margin-bottom: 2.2rem;
+}
+
+@media (max-width: 720px){
+  .footer-grid{ grid-template-columns: 1fr; }
+}
+
+.footer-grid h4{
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+}
+
+.footer-grid p, .footer-grid a{ color: #d9d3c6; font-size: 0.92rem; }
+
+.footer-brand{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--paper);
+  margin-bottom: 0.6rem;
+}
+
+.footer-links{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+
+.footer-bottom{
+  border-top: 1px solid rgba(243,239,230,0.14);
+  padding-top: 1.4rem;
+  font-size: 0.82rem;
+  color: #a29c8e;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---------- Page hero (interior pages) ---------- */
+
+.page-hero{
+  padding: 3.2rem 0 2.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-hero .kicker{ margin-bottom: 0.6rem; }
+.page-hero h1{ font-size: clamp(2rem, 4.6vw, 3.1rem); }
+.page-hero p{ margin-top: 0.8rem; color: #4a4239; }
+
+
+.page-section{ display:none; }
+.page-section.active{ display:block; }
+
+/* ============================================
+   Motion & Interaction Layer
+   ============================================ */
+
+*{
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Scroll reveal */
+.reveal{
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal.in-view{
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger .reveal:nth-child(1){ transition-delay: 0.02s; }
+.reveal-stagger .reveal:nth-child(2){ transition-delay: 0.10s; }
+.reveal-stagger .reveal:nth-child(3){ transition-delay: 0.18s; }
+.reveal-stagger .reveal:nth-child(4){ transition-delay: 0.26s; }
+.reveal-stagger .reveal:nth-child(5){ transition-delay: 0.34s; }
+.reveal-stagger .reveal:nth-child(6){ transition-delay: 0.42s; }
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Hero entrance */
+@keyframes heroUp{
+  from{ opacity: 0; transform: translateY(22px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow, .hero h1, .hero-sub, .hero-actions{
+  opacity: 0;
+  animation: heroUp 0.8s ease forwards;
+}
+.hero-eyebrow{ animation-delay: 0.05s; }
+.hero h1{ animation-delay: 0.15s; }
+.hero-sub{ animation-delay: 0.32s; }
+.hero-actions{ animation-delay: 0.46s; }
+
+/* Sticky header gets a bit heavier once you scroll */
+.site-header{
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.site-header.is-scrolled{
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  background: rgba(243,239,230,0.98);
+}
+
+.brand img{
+  transition: transform 0.35s ease;
+}
+.brand:hover img{ transform: rotate(-6deg) scale(1.08); }
+
+/* Buttons: tactile press + ripple */
+.btn{
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.btn:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+.btn:active{ transform: translateY(0) scale(0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+.btn .ripple{
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out;
+  pointer-events: none;
+}
+.btn-ghost .ripple{ background: rgba(34,29,25,0.25); }
+@keyframes rippleAnim{
+  to{ transform: scale(2.6); opacity: 0; }
+}
+
+/* Nav link underline: smoother now, plus subtle color pulse */
+.main-nav a{
+  transition: color 0.25s ease;
+}
+.main-nav a:hover{ color: var(--navy); }
+
+/* Cards & highlights lift on hover */
+.highlight{
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.highlight:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+  background: #fbf9f4;
+  z-index: 1;
+}
+.highlight .mark{
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+.highlight:hover .mark{
+  transform: scale(1.12) rotate(-6deg);
+  background: var(--gold);
+  color: #2b1c04;
+}
+
+.info-card{
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.info-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.07);
+  border-color: var(--gold);
+}
+
+/* Gallery: image zoom + caption slide */
+.gallery figure{
+  position: relative;
+  cursor: pointer;
+}
+.gallery figure img{
+  transition: transform 0.55s ease, filter 0.55s ease;
+}
+.gallery figure:hover img{
+  transform: scale(1.08);
+  filter: brightness(0.85);
+}
+.gallery figcaption{
+  transition: transform 0.4s ease;
+}
+.gallery figure:hover figcaption{
+  transform: translateY(-3px);
+}
+.gallery figure:hover .cap-title{
+  color: var(--gold);
+}
+.cap-title{ transition: color 0.3s ease; }
+
+/* Menu items: soft hover highlight that slides in */
+.menu-item{
+  transition: background 0.25s ease, padding-left 0.25s ease;
+  border-radius: 4px;
+}
+.menu-item:hover{
+  background: rgba(127,127,127,0.1);
+  padding-left: 0.6rem;
+}
+
+.mystery{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mystery:hover{
+  transform: scale(1.015);
+  box-shadow: 0 10px 24px rgba(217,154,58,0.18);
+}
+
+/* Story media tag chip: gentle float */
+@keyframes floatChip{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-6px); }
+}
+.story-media .tag-chip{
+  animation: floatChip 4.5s ease-in-out infinite;
+}
+
+/* Map + footer links subtle motion */
+.footer-links a{
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.footer-links a:hover{
+  transform: translateX(4px);
+  color: var(--gold);
+}
+
+.link-accent{
+  transition: color 0.25s ease;
+}
+.link-accent:hover{ color: var(--gold); }
+
+/* Mobile nav open/close smoothed */
+.main-nav{
+  transition: opacity 0.25s ease;
+}
+
+
+/* ============================================
+   Menu: kolom harga Hot / Ice sejajar
+   Label Hot & Ice di atas, di bawahnya cuma harga.
+   ============================================ */
+.menu-group-wide{ grid-column: 1 / -1; }
+
+.menu-head-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid currentColor;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.6rem;
+}
+.menu-head-row h3{
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
+}
+
+.menu-price-cols{
+  display: grid;
+  grid-template-columns: repeat(2, 3.6rem);
+  column-gap: 0.4rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.menu-head-row .menu-price-cols{
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.menu-items-2col{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  column-gap: 3.5rem;
+}
+.menu-items-2col .menu-item:nth-child(2),
+.menu-items-2col .menu-item:nth-child(4){ border-bottom: none; }
+
+@media (max-width: 780px){
+  .menu-items-2col{
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+  .menu-items-2col .menu-item:nth-child(2){ border-bottom: 1px dashed rgba(243,239,230,0.18); }
+  .menu-items-2col .menu-item:nth-child(4){ border-bottom: none; }
+}
+
+.menu-subgroup + .menu-subgroup{ margin-top: 2rem; }
+
+/* Judul di papan gelap dibuat terang agar terbaca */
+.board-dark h2,
+.board-dark h3{ color: #f3efe6; }
+
+/* ============================================
+   Sinematik: dua video vertikal di beranda
+   ============================================ */
+.cinema{
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  overflow: hidden;
+}
+.cinema-grid{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.cinema .kicker{ color: var(--gold); }
+.cinema-text h2{ color: var(--paper); margin: 0.4rem 0 1rem; }
+.cinema-text p{ color: rgba(243,239,230,0.78); max-width: 38ch; }
+.cinema-hint{ font-size: 0.85rem; opacity: 0.7; margin-top: 1.4rem; }
+
+.cinema-reels{ display: flex; gap: 1.2rem; align-items: flex-start; }
+.reel{
+  position: relative;
+  margin: 0;
+  width: clamp(150px, 20vw, 270px);
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+  cursor: pointer;
+}
+.reel:nth-child(2){ margin-top: 3rem; }
+.reel video{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 40%);
+  pointer-events: none;
+}
+.reel figcaption{
+  position: absolute;
+  left: 0.9rem; right: 3rem; bottom: 1rem;
+  z-index: 2;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.reel figcaption strong{
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold);
+}
+.reel-sound{
+  position: absolute;
+  right: 0.7rem; bottom: 0.8rem;
+  z-index: 3;
+  width: 2.2rem; height: 2.2rem;
+  border: 0; border-radius: 50%;
+  background: rgba(243,239,230,0.9);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.reel-progress{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+  height: 3px;
+  background: rgba(243,239,230,0.25);
+}
+.reel-progress i{ display: block; height: 100%; width: 0; background: var(--gold); }
+.reel.is-paused::before{
+  content: "\25B6";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  color: var(--paper);
+  background: rgba(0,0,0,0.25);
+}
+
+@media (max-width: 780px){
+  .cinema-grid{ grid-template-columns: 1fr; }
+  .cinema-reels{ justify-content: center; }
+  .reel{ width: min(44vw, 220px); }
+  .reel:nth-child(2){ margin-top: 1.5rem; }
+}
+</style>
+<link rel="stylesheet" href="order.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#beranda" class="brand" data-nav="beranda">
+      <img src="assets/logo.jpg" alt="Logo Janma Coffee Project">
+      <span class="brand-text">Janma<span class="tag">COFFEE PROJECT</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="#beranda" data-nav="beranda" aria-current="page">Beranda</a>
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#momen" data-nav="momen">Momen</a>
+      <a href="#kontak" data-nav="kontak">Kunjungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ BERANDA ============ -->
+<section class="page-section active" id="beranda">
+
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <div class="hero-slide is-active"><img src="assets/1.jpeg" alt=""></div>
+      <div class="hero-slide"><img src="assets/2.jpeg" alt=""></div>
+      <div class="hero-slide"><img src="assets/3.jpeg" alt=""></div>
+      <div class="hero-slide"><img src="assets/barista.jpg" alt=""></div>
+    </div>
+    <div class="wrap hero-content">
+      <span class="hero-eyebrow">Jl. Masjid Darussalam No.9, Pamulang</span>
+      <h1>Tempat kopi diseduh pelan, obrolan dibiarkan panjang.</h1>
+      <p class="hero-sub">Janma Coffee Project adalah ruang kumpul kecil di Pamulang — tempat racikan kopi rumahan bertemu petikan gitar, obrolan malam, dan orang-orang yang betah berlama-lama di meja bar kayu.</p>
+      <div class="hero-actions">
+        <a href="#menu" data-nav="menu" class="btn btn-gold">Lihat Menu</a>
+        <a href="#kontak" data-nav="kontak" class="btn btn-ghost" style="border-color:#f3efe6; color:#f3efe6;">Cara ke Sini</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy">
+    <div class="wrap">
+      <blockquote>&ldquo;No coffee, <span>no worry.</span> Keep on growing — satu cangkir, satu lagu, satu waktu.&rdquo;</blockquote>
+      <figure>
+        <img src="assets/counter-day.jpg" alt="Suasana bar Janma Coffee Project di siang hari">
+        <figcaption>Meja bar utama — tempat racikan dan ngobrol dimulai.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Kenapa Janma</span>
+          <h2>Tiga hal yang selalu ada di sini</h2>
+        </div>
+        <p class="lede">Bukan sekadar tempat minum kopi — Janma dibangun sebagai ruang kecil untuk kumpul, main musik, dan pulang dengan cerita baru.</p>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight">
+          <div class="mark">K</div>
+          <h3>Kopi racikan sendiri</h3>
+          <p>Dari manual brew sampai cold brew, setiap menu diracik dengan resep rumahan yang dijaga konsisten oleh barista kami.</p>
+        </div>
+        <div class="highlight">
+          <div class="mark">M</div>
+          <h3>Musik yang mengalir</h3>
+          <p>Gitar, ukulele, dan keyboard selalu siap di sudut ruangan. Banyak malam di Janma berakhir dengan nyanyi bareng.</p>
+        </div>
+        <div class="highlight">
+          <div class="mark">R</div>
+          <h3>Ruang untuk semua orang</h3>
+          <p>Dari yang datang sendirian bawa laptop, sampai rombongan delapan orang begadang — meja bar kami selalu terbuka.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap story">
+      <div class="story-media">
+        <img src="assets/music.jpg" alt="Sesi musik akustik bersama teman-teman di Janma Coffee Project">
+        <div class="tag-chip">Setiap sesi kumpul selalu dekat dengan alat musik.</div>
+      </div>
+      <div>
+        <span class="kicker">Cerita Kami</span>
+        <h2>Berawal dari meja bar dan satu gitar</h2>
+        <p>Janma dimulai dari kebiasaan sederhana: teman-teman yang kumpul sore-sore, bergantian menyeduh kopi, lalu berakhir main musik sampai malam. Nama &ldquo;Janma&rdquo; kami pilih untuk mewakili itu — ruang tumbuh bersama, pelan-pelan, dari orang ke orang.</p>
+        <p>Sekarang Janma Coffee Project jadi rumah kedua bagi siapa saja yang cari tempat kerja santai di siang hari, atau tempat nongkrong hangat begitu matahari turun.</p>
+        <a href="#momen" data-nav="momen" class="btn btn-ghost">Lihat Momen Kami</a>
+      </div>
+    </div>
+  </section>
+
+    <section class="cinema" id="sinematik">
+    <div class="wrap cinema-grid">
+      <div class="cinema-text">
+        <span class="kicker">Sinematik</span>
+        <h2>Janma dalam gerak</h2>
+        <p>Beberapa detik dari meja bar kami &mdash; dari espresso yang menetes pelan sampai obrolan malam yang nggak ada habisnya.</p>
+        <p class="cinema-hint">Ketuk video untuk jeda. Ketuk ikon speaker untuk menyalakan suara.</p>
+      </div>
+      <div class="cinema-reels">
+        <figure class="reel">
+          <video src="assets/video1.mp4" poster="assets/video1poster.mp4" muted loop playsinline preload="metadata"></video>
+          <figcaption><strong>Perfect Split</strong>Satu shot, dua cangkir.</figcaption>
+          <button class="reel-sound" type="button" aria-label="Nyalakan suara" aria-pressed="false">&#128263;</button>
+          <span class="reel-progress"><i></i></span>
+        </figure>
+        <figure class="reel">
+          <video src="assets/video2.mp4" poster="assets/video2poster.mp4" muted loop playsinline preload="metadata"></video>
+          <figcaption><strong>Kumpul Malam</strong>Cicip bareng di meja bar.</figcaption>
+          <button class="reel-sound" type="button" aria-label="Nyalakan suara" aria-pressed="false">&#128263;</button>
+          <span class="reel-progress"><i></i></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+<section class="cta-strip">
+    <div class="wrap">
+      <h2>Sudah pernah coba menu mystery drink kami?</h2>
+      <div class="actions">
+        <a href="#menu" data-nav="menu" class="btn btn-gold">Buka Menu Lengkap</a>
+        <a href="#kontak" data-nav="kontak" class="btn btn-ghost" style="border-color:#f3efe6; color:#f3efe6;">Alamat &amp; Jam Buka</a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="page-section" id="menu">
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Daftar Menu</span>
+      <h1>Dua papan, satu suasana</h1>
+      <p>Papan hitam untuk yang butuh kafein, papan terang untuk yang bilang &ldquo;no coffee, no worry.&rdquo; Semua harga dalam ribuan rupiah (K).</p>
+    </div>
+  </div>
+
+  <section class="board board-dark">
+    <div class="wrap">
+      <div class="board-head">
+        <h2>Coffee</h2>
+        <p>Espresso based, cold brew, manual brew, and our signature bar creations.</p>
+      </div>
+      <div class="menu-columns">
+        <div class="menu-group menu-group-wide">
+          <h3>Racikan Andalan</h3>
+          <div class="menu-items-2col">
+          <div class="menu-item"><span class="menu-item-name">Kojan<span class="menu-item-desc">Espresso, Signature milk, Creamer, Simple syrup</span></span><span class="menu-item-price">18K</span></div>
+          <div class="menu-item"><span class="menu-item-name">Shakerato<span class="menu-item-desc">Espresso shaken with chocolate syrup</span></span><span class="menu-item-price">12K</span></div>
+          <div class="menu-item"><span class="menu-item-name">Cold on Coast<span class="menu-item-desc">Cold brew based, Rum syrup, Coconut Water</span></span><span class="menu-item-price">18K</span></div>
+          <div class="menu-item"><span class="menu-item-name">Sepitoe<span class="menu-item-desc">Espresso, Condensed Milk</span></span><span class="menu-item-price">7K</span></div>
+          </div>
+        </div>
+
+        <div class="menu-group">
+          <div class="menu-head-row"><h3>Espresso Based</h3><div class="menu-price-cols"><span>Hot</span><span>Ice</span></div></div>
+          <div class="menu-item"><span class="menu-item-name">Affogato<span class="menu-item-desc">Vanilla ice cream drowned in a hot shot of espresso</span></span><span class="menu-item-price menu-price-cols"><span>-</span><span>16K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Espresso<span class="menu-item-desc">A concentrated shot of our house espresso</span></span><span class="menu-item-price menu-price-cols"><span>8K</span><span>12K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Americano<span class="menu-item-desc">Espresso lengthened with water</span></span><span class="menu-item-price menu-price-cols"><span>10K</span><span>18K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Latte<span class="menu-item-desc">Espresso with silky steamed milk</span></span><span class="menu-item-price menu-price-cols"><span>16K</span><span>22K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Caramel Latte<span class="menu-item-desc">Espresso, milk, caramel syrup</span></span><span class="menu-item-price menu-price-cols"><span>20K</span><span>22K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Jasmine Latte<span class="menu-item-desc">Espresso, milk, jasmine syrup</span></span><span class="menu-item-price menu-price-cols"><span>20K</span><span>22K</span></span></div>
+        </div>
+
+        <div class="menu-group">
+          <div class="menu-subgroup">
+          <h3>Cold Brew</h3>
+          <div class="menu-item"><span class="menu-item-name">Black<span class="menu-item-desc">Slow-steeped cold brew, served black</span></span><span class="menu-item-price">15K</span></div>
+          <div class="menu-item"><span class="menu-item-name">White<span class="menu-item-desc">Slow-steeped cold brew with fresh milk</span></span><span class="menu-item-price">18K</span></div>
+          </div>
+          <div class="menu-subgroup">
+          <h3>Manual Brew</h3>
+          <div class="menu-item"><span class="menu-item-name">Hot<span class="menu-item-desc">Hand-brewed filter coffee, served hot</span></span><span class="menu-item-price">15K</span></div>
+          <div class="menu-item"><span class="menu-item-name">Ice<span class="menu-item-desc">Hand-brewed filter coffee over ice</span></span><span class="menu-item-price">17K</span></div>
+          </div>
+          <div class="menu-subgroup">
+          <div class="menu-item"><span class="menu-item-name">Cindo<span class="menu-item-desc">Coffee inside bottle</span></span><span class="menu-item-price">25K</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="board board-light">
+    <div class="wrap">
+      <div class="board-head">
+        <h2>No Coffee, No Worry</h2>
+        <p>Tea, mocktails, and non-coffee creations for those who want a different flavor.</p>
+      </div>
+      <div class="menu-columns">
+        <div class="menu-group">
+          <h3>Racikan Non-Kopi</h3>
+          <div class="menu-item"><span class="menu-item-name">Pinale<span class="menu-item-desc">Pineapple tepache, lemon cordial, coconut syrup</span></span><span class="menu-item-price">18K</span></div>
+          <div class="menu-item"><span class="menu-item-name">Roselle<span class="menu-item-desc">Roselle, rose petals, elderflower syrup</span></span><span class="menu-item-price">18K</span></div>
+          <div class="menu-item"><span class="menu-item-name">Cindo<span class="menu-item-desc">No coffee inside bottle</span></span><span class="menu-item-price">25K</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>Mocktails</h3>
+          <div class="menu-item"><span class="menu-item-name">Sparkling Lychee<span class="menu-item-desc">Black tea, lychee soda, caramel syrup</span></span><span class="menu-item-price">18K</span></div>
+          <div class="menu-item"><span class="menu-item-name">My Passion<span class="menu-item-desc">Passion fruit water, lime syrup, soda</span></span><span class="menu-item-price">18K</span></div>
+        </div>
+                <div class="menu-group" style="grid-column: 1 / -1;">
+          <div class="menu-head-row"><h3>Tea</h3><div class="menu-price-cols"><span>Hot</span><span>Ice</span></div></div>
+          <div class="menu-item"><span class="menu-item-name">Matcha Latte<span class="menu-item-desc">Whisked matcha with milk</span></span><span class="menu-item-price menu-price-cols"><span>16K</span><span>18K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Matchogatto<span class="menu-item-desc">Matcha poured over vanilla ice cream</span></span><span class="menu-item-price menu-price-cols"><span>-</span><span>16K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Teh Naga<span class="menu-item-desc">Classic black tea, simply brewed</span></span><span class="menu-item-price menu-price-cols"><span>6K</span><span>6K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Teh Rosela<span class="menu-item-desc">Tart roselle flower tea</span></span><span class="menu-item-price menu-price-cols"><span>8K</span><span>8K</span></span></div>
+          <div class="menu-item"><span class="menu-item-name">Cascara<span class="menu-item-desc">Tea brewed from dried coffee cherry husks</span></span><span class="menu-item-price menu-price-cols"><span>6K</span><span>6K</span></span></div>
+        </div>
+      </div>
+      <div class="mystery">
+        <strong>Mystery Drink</strong>
+        Today&rsquo;s secret creation &mdash; pay what you feel it&rsquo;s worth.
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ MOMEN ============ -->
+<section class="page-section" id="momen">
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Momen Kami</span>
+      <h1>Malam-malam yang lebih ramai dari biasanya</h1>
+      <p>Sebagian cerita dari meja bar Janma — sesi jamming, kumpul rutin, sampai suasana sepi sebelum jam buka.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="gallery">
+        <figure><img src="assets/moment.jpg" alt="Sesi live music dengan gitar dan keyboard di dalam Janma Coffee Project"><figcaption><span class="cap-title">Sesi Live Dadakan</span>Awalnya cuma iseng petik gitar, eh lama-lama jadi konser kecil.</figcaption></figure>
+        <figure><img src="assets/gathering-1.jpg" alt="Rombongan teman kumpul di meja bar pada malam hari"><figcaption><span class="cap-title">Kumpul Malam</span>Meja penuh, ngobrolnya pun ikut nggak ada abisnya.</figcaption></figure>
+        <figure><img src="assets/rooftop.jpg" alt="Kumpul akustik di area rooftop Janma pada malam hari"><figcaption><span class="cap-title">Malam di Rooftop</span>Modalnya cuma gitar dan angin malam, tapi udah cukup buat betah lama-lama.</figcaption></figure>
+        <figure><img src="assets/gathering-2.jpg" alt="Foto bersama seluruh tim dan pengunjung Janma Coffee Project"><figcaption><span class="cap-title">Akhirnya Kefoto Bareng</span>Susah emang ngumpulin semua orang di satu frame, tapi begitu berhasil, rasanya puas banget.</figcaption></figure>
+        <figure><img src="assets/barista.jpg" alt="Barista Janma Coffee Project sedang meracik minuman"><figcaption><span class="cap-title">Di Balik Bar</span>Nggak pernah buru-buru nyeduh, biar rasanya bener-bener pas.</figcaption></figure>
+        <figure><img src="assets/counter-day.jpg" alt="Suasana santai di meja bar pada siang hari"><figcaption><span class="cap-title">Sore yang Santai</span>Matahari sore ikut nyelinap masuk, obrolan pun jadi ringan sendiri.</figcaption></figure>
+        <figure><img src="assets/music.jpg" alt="Alat musik ukulele dan keyboard di sudut Janma Coffee Project"><figcaption><span class="cap-title">Sudut Musik</span>Ukulele dan keyboard nganggur di sini, tinggal ambil aja kalau mau main.</figcaption></figure>
+        <figure><img src="assets/outdoor.jpg" alt="Area duduk outdoor Janma Coffee Project di malam hari"><figcaption><span class="cap-title">Teras Belakang</span>Spot favorit buat yang pengen ngobrol berdua tanpa diganggu keramaian.</figcaption></figure>
+        <figure><img src="assets/bar-utama.jpg" alt="Meja bar utama Janma Coffee Project lengkap dengan botol dan racikan"><figcaption><span class="cap-title">Bar Utama</span>Dari sinilah semua yang ada di daftar menu kami lahir.</figcaption></figure>
+        <figure><img src="assets/bar-malam.jpg" alt="Suasana bar Janma Coffee Project menjelang tutup"><figcaption><span class="cap-title">Menjelang Tutup</span>Lampu masih nyala, gelas masih numpuk, tapi obrolan masih betah lanjut.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="wrap">
+      <h2>Mau jadi bagian dari momen berikutnya?</h2>
+      <div class="actions">
+        <a href="#kontak" data-nav="kontak" class="btn btn-gold">Cek Alamat &amp; Jam Buka</a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section class="page-section" id="kontak">
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Kunjungi Kami</span>
+      <h1>Mampir kapan saja, kami siapkan tempatnya</h1>
+      <p>Janma Coffee Project ada di jalan kecil dekat Masjid Darussalam, Pamulang — mudah dijangkau, tapi cukup tenang untuk kumpul lama.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap contact-grid">
+      <div>
+        <div class="info-card">
+          <h3>Alamat</h3>
+          <p>Jl. Masjid Darussalam No.9 RT.001/RW.003, Kedaung,<br>Kec. Pamulang, Kota Tangerang Selatan, Banten 15415</p>
+        </div>
+        <div class="info-card">
+          <h3>Telepon &amp; WhatsApp</h3>
+          <p><a class="link-accent" href="https://wa.me/6281381594751" target="_blank" rel="noopener">0813-8159-4751</a></p>
+        </div>
+        <div class="info-card">
+          <h3>Jam Buka</h3>
+          <ul class="hours-list">
+            <li><span>Senin – Kamis</span><span>15.00 – 23.00</span></li>
+            <li><span>Jumat – Sabtu</span><span>15.00 – 00.00</span></li>
+            <li><span>Minggu</span><span>15.00 – 22.00</span></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Cocok untuk</h3>
+          <p>Kerja santai sore hari, kumpul komunitas, sesi musik akustik kecil, dan nongkrong sampai malam.</p>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi Janma Coffee Project"
+          src="https://www.google.com/maps?q=Jl.+Masjid+Darussalam+No.9+RT.001%2FRW.003%2C+Kedaung%2C+Kec.+Pamulang%2C+Kota+Tangerang+Selatan%2C+Banten+15415&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="wrap">
+      <h2>Sampai ketemu di meja bar kami.</h2>
+      <div class="actions">
+        <a href="https://wa.me/6281381594751" target="_blank" rel="noopener" class="btn btn-gold">Chat via WhatsApp</a>
+        <a href="#menu" data-nav="menu" class="btn btn-ghost" style="border-color:#f3efe6; color:#f3efe6;">Lihat Menu Dulu</a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Janma Coffee Project</div>
+        <p>Kopi rumahan dan ruang kumpul di Pamulang, Tangerang Selatan. Buka setiap hari untuk kalian yang cari tempat betah berlama-lama.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul class="footer-links">
+          <li><a href="#beranda" data-nav="beranda">Beranda</a></li>
+          <li><a href="#menu" data-nav="menu">Menu</a></li>
+          <li><a href="#momen" data-nav="momen">Momen</a></li>
+          <li><a href="#kontak" data-nav="kontak">Kunjungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p>Jl. Masjid Darussalam No.9 RT.001/RW.003, Kedaung, Kec. Pamulang, Kota Tangerang Selatan, Banten 15415</p>
+        <p>0813-8159-4751</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Janma Coffee Project. Dibuat untuk tugas kuliah.</span>
+      <span>No coffee, no worry.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function observeReveals(root) {
+  var scope = root || document;
+  scope.querySelectorAll('.reveal:not(.in-view)').forEach(function (el) {
+    if (window.__janmaIO) {
+      window.__janmaIO.observe(el);
+    } else {
+      el.classList.add('in-view');
+    }
+  });
+}
+
+function goTo(page) {
+  document.querySelectorAll('.page-section').forEach(function(s) {
+    s.classList.toggle('active', s.id === page);
+  });
+  document.querySelectorAll('.main-nav a').forEach(function(a) {
+    if (a.dataset.nav === page) { a.setAttribute('aria-current','page'); }
+    else { a.removeAttribute('aria-current'); }
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  var nav = document.querySelector('.main-nav');
+  if (nav) nav.classList.remove('open');
+  var activeSection = document.getElementById(page);
+  if (activeSection) observeReveals(activeSection);
+}
+
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('[data-nav]');
+  if (el) {
+    e.preventDefault();
+    goTo(el.dataset.nav);
+    history.replaceState(null, '', '#' + el.dataset.nav);
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  var autoRevealSelectors = [
+    '.section-head', '.highlights', '.story-media', '.story > div',
+    '.info-card', '.gallery figure', '.menu-group', '.page-hero > .wrap > *',
+    '.philosophy blockquote', '.philosophy figure'
+  ];
+  autoRevealSelectors.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (!el.classList.contains('reveal')) el.classList.add('reveal');
+    });
+  });
+  document.querySelectorAll('.highlights, .menu-columns').forEach(function (parent) {
+    parent.classList.add('reveal-stagger');
+  });
+
+  window.__janmaIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.btn');
+    if (!btn) return;
+    var rect = btn.getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height) * 1.2;
+    var ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    btn.appendChild(ripple);
+    ripple.addEventListener('animationend', function () { ripple.remove(); });
+  });
+
+  /* ---- Hero slideshow: cross-fade + Ken Burns pan through the photos ---- */
+  var heroSlides = document.querySelectorAll('.hero-media .hero-slide');
+  if (heroSlides.length > 1) {
+    var heroIndex = 0;
+    setInterval(function () {
+      heroSlides[heroIndex].classList.remove('is-active');
+      heroIndex = (heroIndex + 1) % heroSlides.length;
+      heroSlides[heroIndex].classList.add('is-active');
+    }, 5000);
+  }
+
+  var initial = (window.location.hash || '#beranda').replace('#','');
+  if (!document.getElementById(initial)) initial = 'beranda';
+  goTo(initial);
+});
+
+/* ---- Sinematik: putar saat terlihat, jeda saat keluar layar ---- */
+document.addEventListener('DOMContentLoaded', function () {
+  var reels = document.querySelectorAll('.reel');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  reels.forEach(function (reel) {
+    var video = reel.querySelector('video');
+    var soundBtn = reel.querySelector('.reel-sound');
+    var bar = reel.querySelector('.reel-progress i');
+
+    function setPaused(paused) { reel.classList.toggle('is-paused', paused); }
+
+    video.addEventListener('timeupdate', function () {
+      if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
+    });
+
+    reel.addEventListener('click', function (e) {
+      if (e.target.closest('.reel-sound')) return;
+      if (video.paused) { video.play(); setPaused(false); } else { video.pause(); setPaused(true); }
+    });
+
+    soundBtn.addEventListener('click', function () {
+      video.muted = !video.muted;
+      soundBtn.innerHTML = video.muted ? '&#128263;' : '&#128266;';
+      soundBtn.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
+      soundBtn.setAttribute('aria-label', video.muted ? 'Nyalakan suara' : 'Matikan suara');
+    });
+
+    if (reduceMotion || !('IntersectionObserver' in window)) { setPaused(true); return; }
+
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          video.play().then(function () { setPaused(false); }).catch(function () { setPaused(true); });
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.5 }).observe(reel);
+  });
+});
+</script>
+<script src="order.js"></script>
+<script src="audio.js"></script>
+
+</body>
+</html>
