@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapping — Janma Coffee Project</title>
+<meta name="description" content="Peta susunan halaman website Janma Coffee Project dalam bentuk bagan.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mapping.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="Logo Janma Coffee Project">
+      <span class="brand-text">Janma<span class="tag">COFFEE PROJECT</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="momen.html">Momen</a>
+      <a href="alamat.html">Kunjungi Kami</a>
+      <a href="mapping.html" aria-current="page">Mapping</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Mapping</span>
+      <h1>Peta halaman Janma</h1>
+      <p>Susunan halaman website ini dalam bentuk bagan. Klik kotak mana pun untuk langsung menuju halaman atau bagian yang dimaksud.</p>
+    </div>
+  </div>
+
+  <section class="mapping">
+    <div class="wrap">
+
+      <div class="mapping-intro">
+        <p>Dari halaman utama, Janma bercabang ke empat halaman inti — Beranda, Menu, Momen, dan Kunjungi Kami — ditambah halaman Mapping ini.</p>
+        <div class="map-legend" aria-hidden="true">
+          <span><i></i>Halaman</span>
+          <span><i class="l-sub"></i>Bagian dalam halaman</span>
+          <span><i class="l-self"></i>Halaman ini</span>
+        </div>
+      </div>
+
+      <div class="tree">
+        <a class="node node-root" href="index.html">Janma<small>COFFEE PROJECT</small></a>
+        <div class="tree-stem" aria-hidden="true"></div>
+
+        <ul class="cols">
+
+          <li class="col">
+            <a class="node node-main" href="index.html">Beranda</a>
+            <ul class="kids">
+              <li><a class="node node-kid" href="index.html#hero">Hero &amp; slideshow</a></li>
+              <li><a class="node node-kid" href="index.html#filosofi">Filosofi &amp; cerita</a></li>
+              <li><a class="node node-kid" href="index.html#sinematik">Sinematik (video)</a></li>
+            </ul>
+          </li>
+
+          <li class="col">
+            <a class="node node-main" href="menu.html">Menu</a>
+            <ul class="kids">
+              <li><a class="node node-kid" href="menu.html#coffee">Coffee</a></li>
+              <li><a class="node node-kid" href="menu.html#non-kopi">No Coffee, No Worry</a></li>
+              <li><a class="node node-kid" href="menu.html#coffee">Pesan &amp; keranjang</a></li>
+            </ul>
+          </li>
+
+          <li class="col">
+            <a class="node node-main" href="momen.html">Momen</a>
+            <ul class="kids">
+              <li><a class="node node-kid" href="momen.html#galeri">Galeri foto</a></li>
+            </ul>
+          </li>
+
+          <li class="col">
+            <a class="node node-main" href="alamat.html">Kunjungi Kami</a>
+            <ul class="kids">
+              <li><a class="node node-kid" href="alamat.html#alamat">Alamat &amp; peta</a></li>
+              <li><a class="node node-kid" href="alamat.html#whatsapp">Telepon &amp; WhatsApp</a></li>
+              <li><a class="node node-kid" href="alamat.html#jam-buka">Jam buka</a></li>
+            </ul>
+          </li>
+
+          <li class="col">
+            <a class="node node-main is-self" href="mapping.html" aria-current="page">Mapping<small>halaman ini</small></a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Janma Coffee Project</div>
+        <p>Kopi rumahan dan ruang kumpul di Pamulang, Tangerang Selatan.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="momen.html">Momen</a></li>
+          <li><a href="alamat.html">Kunjungi Kami</a></li>
+          <li><a href="mapping.html">Mapping</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p>Jl. Masjid Darussalam No.9 RT.001/RW.003, Kedaung, Kec. Pamulang, Kota Tangerang Selatan, Banten 15415</p>
+        <p>0813-8159-4751</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Janma Coffee Project. Dibuat untuk tugas kuliah.</span>
+      <span>No coffee, no worry.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="audio.js"></script>
+</body>
+</html>
